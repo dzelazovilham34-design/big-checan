@@ -1,42 +1,58 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        List<Car> cars = new ArrayList<>();
 
-        System.out.println("Здравствуйте, установите имя:");
-        String name = input.next();
+        while (true) {
+            printOptions();
 
-        System.out.println("Введите возраст:");
-        int age = input.nextInt();
+            Scanner scanner = new Scanner(System.in);
+            int option = scanner.nextInt();
 
-        System.out.println("Введите адрес:");
-        String address = input.next();
+            if (option == 1) {
+                System.out.println("Вы выбрали добавление.");
 
-        Person person = new Person(name, age, address);
-        System.out.println(person);
+                Car car = addCar();
+                cars.add(car);
 
+                System.out.println("Машина добавлена: " + car);
 
+                System.out.println("------------------");
+            } else if (option == 2) {
+                System.out.println("Вы выбрали просмотр");
+                System.out.println(cars);
+
+                System.out.println("------------------");
+            } else if (option == 3) {
+                break;
+            } else {
+                System.out.println("Не существующая опция!");
+
+                System.out.println("------------------");
+            }
+        }
     }
-}// вор
-class Person {
-    String name;
-    int age;
-    String address;
 
-    Person(String name, int age, String address) {
-        this.name = name;
-        this.age = age;
-        this.address = address;
+    private static void printOptions() {
+        System.out.println("Выберите опцию:");
+        System.out.println("1) Добавить машину");
+        System.out.println("2) Смотреть машины");
+        System.out.println("3) Завершить");
     }
 
-    @Override
-    public String toString() {
-        return "Person{" +
-                "name='" + name + '\'' +
-                ", age=" + age +
-                ", address='" + address + '\'' +
-                '}';
+    private static Car addCar() {
+        Car car = new Car();
 
+        System.out.println("Введите модель:");
+        Scanner scanner = new Scanner(System.in);
+        String model = scanner.next();
+
+        car.setModel(model);
+
+        return car;
     }
+
 }
